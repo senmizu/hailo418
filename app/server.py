@@ -60,7 +60,8 @@ def handle(parts, model_name, shape, infer):
         raise ValueError(f"expected uint8 tensor {expected}; got header {header!r}")
     if len(parts[1]) != math.prod(shape):
         raise ValueError(f"expected {math.prod(shape)} bytes, got {len(parts[1])}")
-    frame = np.frombuffer(parts[1], dtype=np.uint8).reshape(shape)
+    # HailoRT needs a writeable input buffer; ZMQ frames are read-only
+    frame = np.frombuffer(bytearray(parts[1]), dtype=np.uint8).reshape(shape)
     try:
         result = infer(frame)
     except Exception as exc:  # noqa: BLE001 - surface any HailoRT error

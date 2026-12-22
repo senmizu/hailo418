@@ -86,6 +86,9 @@ def main():
             t0 = time.perf_counter()
             reply = rpc([header, payload])
             latencies.append((time.perf_counter() - t0) * 1000)
+            if len(reply) != 1 or len(reply[0]) != 20 * 6 * 4:
+                print("FAIL: sidecar returned:", reply[0][:300].decode(errors="replace"))
+                return 5
     except zmq.Again:
         print(f"FAIL: no reply from {args.endpoint} within {args.timeout_ms} ms")
         return 4

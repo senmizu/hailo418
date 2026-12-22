@@ -19,6 +19,7 @@ class Protocol(unittest.TestCase):
     def test_zmq_roundtrip(self):
         def fixture(frame):
             self.assertEqual(frame.shape, SHAPE)
+            self.assertTrue(frame.flags.writeable)  # HailoRT rejects read-only input
             # object in the upper-right of the input
             return pack([[[0.1, 0.6, 0.4, 0.9, 0.95]]])
 
