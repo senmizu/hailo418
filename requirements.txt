@@ -1,0 +1,4 @@
+# Sidecar runtime dependencies (installed into /opt/venv)
+numpy==1.26.4
+pyzmq==26.4.0
+paho-mqtt==2.1.0
